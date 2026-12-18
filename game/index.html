@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111e25">
+<meta name="description" content="Keep the last lighthouse burning. An original tactical deckbuilding voyage.">
+<title>Emberwake — Keep the light alive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e1b96a' d='M32 3 52 23 45 55H19L12 23Z'/%3E%3Cpath fill='%23152329' d='m32 13 11 15-3 17H24l-3-17Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="game-shell">
+<header class="masthead">
+  <a class="brand" href="./index.html" aria-label="Emberwake home"><span class="brand-mark" aria-hidden="true">♜</span><span>EMBERWAKE<small>A DECKBUILDING VOYAGE</small></span></a>
+  <div class="mode-control"><span class="eyebrow">YOUR VOYAGE</span><button id="mode-button" class="plain mode-name">Expedition <span>⌄</span></button></div>
+  <nav aria-label="Game controls"><button id="collection-button" class="quiet">Card atlas</button><button id="help-button" class="quiet"><span class="circle-question">?</span> How to play</button><button id="restart-button" class="icon-button" aria-label="Restart voyage" title="Restart voyage">↻</button></nav>
+</header>
+<main>
+<section class="voyage-bar" aria-label="Voyage progress">
+  <div class="location"><span class="live-dot"></span><span id="location">THE SALT GARDEN</span></div>
+  <ol id="journey" class="journey"></ol>
+  <div class="score"><span class="eyebrow">VOYAGE SCORE</span><strong id="score">0000</strong></div>
+</section>
+<section class="battlefield" aria-label="Card battle">
+  <div class="sea-lines" aria-hidden="true"></div>
+  <div class="battle-caption"><span class="eyebrow" id="encounter-kicker">ENCOUNTER I / III</span><h1 id="encounter-title">The tide remembers.</h1></div>
+  <article class="keeper combatant" id="player-zone" aria-label="Your lighthouse keeper">
+    <div class="combatant-title"><span class="eyebrow">YOU · THE LIGHTKEEPER</span><span id="player-block" class="status-pill"></span></div>
+    <div id="keeper-art" class="keeper-art" aria-hidden="true"></div>
+    <div class="life-row"><span class="heart">♥</span><strong id="player-hp">42 <small>/ 42</small></strong><span class="eyebrow">VITALITY</span></div>
+    <div class="health-track"><div id="player-health-fill"></div></div>
+  </article>
+  <div class="duel-middle" aria-hidden="true"><span class="duel-line"></span><span class="duel-star">✧</span><span class="duel-line"></span></div>
+  <article class="adversary combatant" id="enemy-zone" aria-label="Your opponent">
+    <div class="enemy-art" id="enemy-art" aria-hidden="true"></div>
+    <div class="enemy-name"><h2 id="enemy-name">Reef Warden</h2><span class="eyebrow" id="enemy-title">GUARDIAN OF THE SHOALS</span></div>
+    <div class="enemy-life"><span>♥</span><strong id="enemy-hp"></strong><div class="health-track enemy-track"><div id="enemy-health-fill"></div></div></div>
+    <div id="enemy-status" class="enemy-status"></div>
+  </article>
+  <aside class="enemy-plans" aria-label="Opponent cards and next action"><span class="eyebrow">OPPONENT'S HAND</span><div id="enemy-hand" class="enemy-hand"></div><p id="intent-description"></p></aside>
+  <div class="battle-bottom"><span id="turn-label">TURN 01</span><span class="battle-rule">Read their intent. Make every ember count.</span><span id="deck-status">12-CARD DECK</span></div>
+</section>
+<section class="action-bar" aria-label="Turn resources">
+  <div class="energy-block"><div class="energy-orb" id="energy-number">3</div><div><span class="eyebrow">ENERGY</span><div id="energy-pips" class="energy-pips"></div></div></div>
+  <div class="combo-block"><div class="combo-title"><span class="eyebrow">PRISM CHAIN</span><span id="combo-note">3 different suits → 6 damage + 1 energy</span></div><div id="combo-slots" class="combo-slots"></div></div>
+  <button id="end-turn" class="end-turn"><span>End turn</span><span class="keycap">SPACE</span><span>→</span></button>
+</section>
+<section class="hand-section" aria-label="Your hand">
+  <div class="hand-heading"><div><span class="eyebrow">YOUR HAND</span><span id="hand-hint">Click a card to play it</span></div><button class="quiet pile-button" id="draw-button"><span id="draw-count">7</span> Draw pile</button></div>
+  <div id="hand" class="hand"></div>
+  <div class="hand-footer"><span><span class="keycap">1–7</span> Play cards <span class="footer-dot">·</span> <span class="keycap">SPACE</span> End turn</span><span id="discard-count">0 in discard</span></div>
+</section>
+<section class="captains-log" aria-label="Battle feedback"><span class="log-mark">✦</span><p id="log-message" aria-live="polite">The last lighthouse is fading. Your first watch begins.</p><button id="log-button" class="quiet">Ship's log <span>↗</span></button></section>
+</main>
+<footer class="site-footer"><span>KEEP THE LIGHT ALIVE.</span><span>Original art & rules <span class="footer-dot">·</span> Plays entirely offline <span class="footer-dot">·</span> <a href="./guide.html">Field guide</a></span><button class="quiet" id="motion-button" aria-pressed="false">Reduce motion</button></footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="effects" class="effects" aria-hidden="true"></div>
+<dialog id="modal" aria-label="Game information"><div id="modal-content"></div><button id="modal-close" class="modal-close" aria-label="Close dialog">×</button></dialog>
+<noscript><p class="noscript">Emberwake needs JavaScript to play. Enable it and reload.</p></noscript>
+</body>
+</html>

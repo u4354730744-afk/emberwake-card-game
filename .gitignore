@@ -1,0 +1,17 @@
+node_modules/
+out/
+out-*/
+coverage/
+*.log
+*.tar.gz
+*.bundle
+.env
+.env.*
+*.key
+*keypair*.json
+*credentials*
+*session*.jsonl
+*session*.json
+*claim*
+.DS_Store
+Thumbs.db
